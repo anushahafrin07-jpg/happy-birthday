@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at bottom, #0b1a2a, #020814);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', serif;
+  overflow: hidden;
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 80%, #fff, transparent);
+  opacity: 0.4;
+  animation: drift 120s linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-200px); }
+}
+
+/* Envelope */
+.envelope {
+  width: 340px;
+  height: 220px;
+  background: linear-gradient(135deg, #0f2742, #081a2f);
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 25px 60px rgba(0,0,0,.6);
+  z-index: 2;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 170px solid transparent;
+  border-right: 170px solid transparent;
+  border-bottom: 120px solid #132f4f;
+  transform-origin: top;
+  transition: transform 1s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* Letter */
+.letter {
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  width: 316px;
+  height: 0;
+  background: #fbfbfb;
+  padding: 44px 28px 28px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgba(184,155,94,.7);
+  transition: height 1.3s ease;
+}
+
+.envelope.open .letter {
+  height: 420px;
+}
+
+#text {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #2f2f2f;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+.heart {
+  text-align: left;
+  font-size: 16px;
+  margin-top: 6px;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.heart.show {
+  opacity: 1;
+}
+
+.tap {
+  position: absolute;
+  bottom: -40px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<audio id="music">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+
+  <div class="letter">
+    <div id="text"></div>
+    <div class="heart" id="heart">❤️</div>
+  </div>
+
+  <div class="tap">tap to open</div>
+</div>
+
+<script>
+const message = `
+Happy Birthday Rockstar.
+
+I hope you have a year at least half as cool as you are.
+Only the brightest wishes for you.
+
+With love, always.
+`;
+
+let i = 0;
+function typeText() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, 70);
+  } else {
+    setTimeout(() => {
+      document.getElementById("heart").classList.add("show");
+    }, 600);
+  }
+}
+
+function openEnvelope() {
+  const env = document.querySelector(".envelope");
+  if (env.classList.contains("open")) return;
+
+  env.classList.add("open");
+
+  const music = document.getElementById("music");
+  music.volume = 0.6;
+  music.play().catch(() => {});
+
+  setTimeout(typeText, 900);
+}
+</script>
+
+</body>
+</html>
